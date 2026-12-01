@@ -1,0 +1,5 @@
+# 说明：torch / torchvision 建议按本机显卡环境单独安装（CPU 版或对应 CUDA 版）
+ultralytics>=8.0.0
+PyQt5>=5.15.0
+opencv-python>=4.8.0
+numpy>=1.24.0

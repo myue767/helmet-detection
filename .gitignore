@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+env/
+venv/
+.venv/
+
+# 模型权重（体积大，且训练数据版权不同，由用户自行下载）
+weights/*.pt
+!weights/.gitkeep
+
+# 运行产物
+results/
+alert_*.jpg
+*.log
+
+# 数据集（由用户自行准备，仅保留 datasets/*.yaml 配置）
+datasets/*.zip
+datasets/helmet/
+
+# YOLOv8 训练输出
+runs/
+wandb/
+
+# 环境与 IDE
+.env
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 临时文件
+/tmp/

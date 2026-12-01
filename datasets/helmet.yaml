@@ -1,0 +1,20 @@
+# 安全帽检测数据集配置（YOLOv8）
+#
+# 目录结构：
+#   datasets/helmet/
+#     images/train/   *.jpg
+#     images/val/     *.jpg
+#     labels/train/   *.txt  （YOLO 格式：类别 中心x 中心y 宽 高，均已归一化）
+#     labels/val/     *.txt
+#
+# 建议将下方 path 改为数据集的绝对路径（如 E:/data/helmet），
+# 避免 ultralytics 在默认 datasets 目录下解析相对路径。
+# 可使用 SHWD、roboflow hard-hat 等公开安全帽数据集，按上述结构整理后直接训练。
+
+path: datasets/helmet
+train: images/train
+val: images/val
+
+names:
+  0: Hardhat
+  1: NO-Hardhat
