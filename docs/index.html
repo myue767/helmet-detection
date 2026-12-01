@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helmet Detection · YOLOv8 + PyQt5 安全帽佩戴检测系统</title>
+<style>
+  :root {
+    --bg: #0f1216;
+    --panel: #171b21;
+    --panel-2: #1d232b;
+    --border: #262d36;
+    --text: #d8dee9;
+    --muted: #8b95a5;
+    --accent: #4da3ff;
+    --green: #5cd65c;
+    --red: #ff5f56;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 600px at 50% -200px, #1b2533 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 72px 24px 64px; }
+
+  .hero { text-align: center; }
+  .logo { font-size: 56px; line-height: 1; }
+  h1 {
+    font-size: 40px; margin: 16px 0 8px; letter-spacing: .5px;
+    background: linear-gradient(90deg, #fff 0%, #9ccaff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { color: var(--muted); font-size: 17px; margin: 0 0 22px; }
+
+  .chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .chip {
+    display: inline-flex; align-items: center;
+    padding: 5px 12px; border-radius: 999px; font-size: 13px;
+    background: var(--panel-2); border: 1px solid var(--border); color: #b9c2cf;
+  }
+
+  .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-size: 15px; font-weight: 600;
+    padding: 11px 24px; border-radius: 10px; transition: .18s ease;
+  }
+  .btn-primary { background: var(--accent); color: #071018; }
+  .btn-primary:hover { background: #6bb5ff; transform: translateY(-1px); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--panel); }
+  .btn-ghost:hover { border-color: #3d4857; background: var(--panel-2); }
+
+  .shot {
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,.55); background: var(--panel);
+  }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot-caption { padding: 12px 18px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); text-align: center; }
+
+  h2 { font-size: 24px; margin: 64px 0 20px; }
+  h2::before { content: ""; display: inline-block; width: 4px; height: 20px; background: var(--accent); border-radius: 2px; margin-right: 10px; vertical-align: -3px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 20px; transition: .18s ease;
+  }
+  .card:hover { border-color: #39465a; transform: translateY(-2px); }
+  .card h3 { margin: 0 0 6px; font-size: 15px; color: #fff; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  pre {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+    font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+  }
+  code { color: #c9d6e3; }
+  .comment { color: #5b6472; }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; }
+  .steps li { position: relative; padding-left: 42px; margin-bottom: 22px; }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 2px; width: 26px; height: 26px;
+    border-radius: 50%; background: rgba(77,163,255,.14); color: var(--accent);
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(77,163,255,.35);
+  }
+  .steps b { color: #fff; font-weight: 600; }
+  .steps p { margin: 2px 0 8px; color: var(--muted); font-size: 14px; }
+  .steps pre { margin: 0; }
+
+  .note {
+    margin-top: 18px; padding: 14px 18px; border-radius: 10px; font-size: 13.5px;
+    background: rgba(255, 184, 77, .07); border: 1px solid rgba(255, 184, 77, .25); color: #ffce80;
+  }
+
+  footer {
+    margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--border);
+    text-align: center; color: #6b7482; font-size: 13px;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  a { color: var(--accent); }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 48px 18px; }
+    h1 { font-size: 30px; }
+    .logo { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="hero">
+    <div class="logo">🪖</div>
+    <h1>Helmet Detection</h1>
+    <p class="subtitle">基于 YOLOv8 + PyQt5 的安全帽佩戴实时检测系统</p>
+
+    <div class="chips">
+      <span class="chip">YOLOv8</span>
+      <span class="chip">PyQt5</span>
+      <span class="chip">OpenCV</span>
+      <span class="chip">MIT License</span>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/myue767/-helmet-detection-">查看源码</a>
+      <a class="btn btn-ghost" href="https://github.com/myue767/-helmet-detection-/releases">下载模型权重</a>
+    </div>
+
+    <div class="shot">
+      <img src="demo.png" alt="安全帽检测系统界面截图">
+      <div class="shot-caption">实时检测 · 未佩戴安全帽自动标红并报警</div>
+    </div>
+  </section>
+
+  <h2>核心功能</h2>
+  <div class="grid">
+    <div class="card"><h3>多源输入</h3><p>本地图片、视频文件、USB 摄像头、RTSP / HTTP 网络摄像头</p></div>
+    <div class="card"><h3>实时统计</h3><p>检测目标数、已佩戴、未佩戴、佩戴率与推理帧率</p></div>
+    <div class="card"><h3>违规报警</h3><p>检测到未佩戴时红色告警横幅 + 系统提示音</p></div>
+    <div class="card"><h3>自动抓拍</h3><p>违规画面定时保存，便于事后追溯</p></div>
+    <div class="card"><h3>参数可调</h3><p>置信度、IoU 实时生效，支持 CPU / GPU 切换</p></div>
+    <div class="card"><h3>断线重连</h3><p>网络摄像头流异常时自动重试，最多 3 次</p></div>
+  </div>
+
+  <h2>快速开始</h2>
+  <ol class="steps">
+    <li>
+      <b>安装依赖</b>
+      <p>Python ≥ 3.8，建议先安装 PyTorch</p>
+      <pre><code>pip install torch torchvision
+pip install -r requirements.txt</code></pre>
+    </li>
+    <li>
+      <b>下载模型权重</b>
+      <p>放入项目的 weights/ 目录</p>
+      <pre><code>curl -L -o weights/hardhat_yolov8n.pt \
+  "https://github.com/myue767/-helmet-detection-/releases/download/v1.0.0/hardhat_yolov8n.pt"</code></pre>
+    </li>
+    <li>
+      <b>启动界面</b>
+      <p>打开图片 / 视频 / 摄像头即可开始检测</p>
+      <pre><code>python app.py</code></pre>
+    </li>
+  </ol>
+
+  <div class="note">
+    ⚠️ 首次启动会在后台初始化推理引擎（约十几秒），完成后自动开始检测。
+    如需 GPU 加速，请安装对应 CUDA 版本的 PyTorch。
+  </div>
+
+  <footer>
+    <p>MIT License · 仅供学习与研究使用</p>
+    <p><a href="https://github.com/myue767/-helmet-detection-">GitHub</a> · <a href="https://github.com/myue767/-helmet-detection-/issues">Issues</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
